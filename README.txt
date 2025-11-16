@@ -1,0 +1,1 @@
+DiaLink demo static site. Deploy on GitHub Pages by pushing these files to a repository named <yourname>.github.io or any branch and enable Pages. These are demo frontend files (no backend).

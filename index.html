@@ -1,0 +1,248 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DiaLink — Smart Diabetes Care</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo">🩺</div>
+        <div>
+          <h1>DiaLink</h1>
+          <p class="tag">AI-powered Diabetes Management</p>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <button data-target="home" class="nav-btn active">Home</button>
+        <button data-target="patient" class="nav-btn">Patient</button>
+        <button data-target="doctor" class="nav-btn">Doctor</button>
+        <button data-target="patch" class="nav-btn">Patch</button>
+        <button data-target="ai" class="nav-btn">AI Assistant</button>
+        <button data-target="contact" class="nav-btn">Contact</button>
+        <button data-target="login" class="nav-btn outline">Login</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Home -->
+    <section id="home" class="page container active-page">
+      <div class="hero">
+        <div>
+          <h2>Smart, connected care for people with diabetes</h2>
+          <p>DiaLink connects patients, doctors and a continuous glucose patch with an AI assistant that gives personalized meal, activity and safety guidance.</p>
+          <div class="cta-row">
+            <button onclick="showPage('patient')" class="btn primary">Get Started</button>
+            <button onclick="showPage('ai')" class="btn">Try AI Assistant</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>Live Glucose</h3>
+          <div class="glucose">
+            <div class="glucose-value" id="glucoseValue">98</div>
+            <div class="glucose-unit">mg/dL</div>
+          </div>
+          <div class="glucose-info">
+            <div>Trend: <strong id="glucoseTrend">Stable</strong></div>
+            <div>Last synced: <strong id="lastSync">5 min ago</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature">
+          <h4>Continuous Monitoring</h4>
+          <p>Comfortable patch that monitors glucose 24/7 and syncs to your dashboard.</p>
+        </div>
+        <div class="feature">
+          <h4>AI Guidance</h4>
+          <p>Personalized meal suggestions and exercise timing powered by AI.</p>
+        </div>
+        <div class="feature">
+          <h4>Doctor Connect</h4>
+          <p>Secure sharing of reports and direct messaging with your care team.</p>
+        </div>
+        <div class="feature">
+          <h4>Alerts & Safety</h4>
+          <p>Instant alerts for hypoglycemia, hyperglycemia, and fall detection.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Patient Dashboard -->
+    <section id="patient" class="page container">
+      <h2>Patient Dashboard</h2>
+      <div class="card grid-2">
+        <div>
+          <h3>Today's Summary</h3>
+          <ul class="summary-list">
+            <li>Current Glucose: <strong id="patientGlucose">98 mg/dL</strong></li>
+            <li>AI Meal Suggestion: <strong id="mealsuggest">Oatmeal + Greek yogurt</strong></li>
+            <li>Next Exercise: <strong id="nextExercise">Walk 20 min at 5:00 PM</strong></li>
+            <li>Messages from Doctor: <strong id="doctorMsgCount">1 unread</strong></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Glucose Timeline (sample)</h3>
+          <div class="timeline">
+            <div class="bar" style="width:40%">7:00 — 110 mg/dL</div>
+            <div class="bar" style="width:30%">10:00 — 130 mg/dL</div>
+            <div class="bar" style="width:20%">13:00 — 95 mg/dL</div>
+            <div class="bar" style="width:50%">18:00 — 150 mg/dL</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Medication & Reminders</h3>
+        <table class="table">
+          <thead><tr><th>Time</th><th>Medication/Action</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>08:00</td><td>Metformin 500mg</td><td>Done</td></tr>
+            <tr><td>12:30</td><td>Lunch + AI meal</td><td>Pending</td></tr>
+            <tr><td>17:00</td><td>Exercise — walk 20 min</td><td>Upcoming</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Doctor Dashboard -->
+    <section id="doctor" class="page container">
+      <h2>Doctor Dashboard</h2>
+      <div class="card">
+        <h3>Patient List</h3>
+        <table class="table">
+          <thead><tr><th>Patient</th><th>Last Glucose</th><th>Alerts</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>John Doe</td><td>98 mg/dL</td><td>0</td><td><button class="btn small" onclick="viewPatient('John Doe')">View</button></td></tr>
+            <tr><td>Fatima Ali</td><td>165 mg/dL</td><td>2</td><td><button class="btn small" onclick="viewPatient('Fatima Ali')">View</button></td></tr>
+            <tr><td>Carlos M.</td><td>74 mg/dL</td><td>1</td><td><button class="btn small" onclick="viewPatient('Carlos M.')">View</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card grid-2">
+        <div>
+          <h3>Recent Alerts</h3>
+          <ul class="alerts-list">
+            <li><strong>Fatima Ali</strong> — High glucose (210 mg/dL)</li>
+            <li><strong>Carlos M.</strong> — Low glucose (68 mg/dL)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Quick Actions</h3>
+          <button class="btn">Send Message</button>
+          <button class="btn">Request Follow-up</button>
+          <button class="btn">Export Report</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Patch Monitoring -->
+    <section id="patch" class="page container">
+      <h2>Patch Monitoring</h2>
+      <div class="card grid-2">
+        <div>
+          <h3>Patch Status</h3>
+          <ul class="summary-list">
+            <li>Battery: <strong id="patchBattery">78%</strong></li>
+            <li>Signal: <strong id="patchSignal">Good</strong></li>
+            <li>Adhesion: <strong id="patchAdhesion">Secure</strong></li>
+            <li>Last Calibration: <strong id="patchCal">2 days ago</strong></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Live Readings</h3>
+          <div class="live-readings">
+            <div class="reading"><div class="big">98</div><div>mg/dL</div></div>
+            <div class="reading"><div class="small">Trend</div><div id="patchTrend">Stable</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Patch Tips</h3>
+        <ol>
+          <li>Keep the area clean and dry before applying the patch.</li>
+          <li>Replace the patch every 7 days or as instructed.</li>
+          <li>Contact support if you see sudden spikes without reason.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- AI Assistant -->
+    <section id="ai" class="page container">
+      <h2>AI Assistant</h2>
+      <div class="card grid-2">
+        <div>
+          <h3>Meal Recommendation</h3>
+          <p id="aiMeal">Based on current glucose and preferences: <strong>Grilled chicken salad with quinoa</strong>.</p>
+          <h3>Exercise Plan</h3>
+          <p id="aiExercise">Best time to exercise: <strong>5:00 PM</strong>. Suggested: 20 minutes brisk walk.</p>
+          <h3>Predictions</h3>
+          <p id="aiPredict">AI predicts a mild rise after evening meal; recommend low-carb dinner.</p>
+        </div>
+        <div>
+          <h3>Ask the Assistant</h3>
+          <textarea id="assistantInput" placeholder="Type a question like: 'What should I eat after a snack?'"></textarea>
+          <button class="btn" onclick="askAssistant()">Ask</button>
+          <div id="assistantReply" class="assistant-reply">Assistant replies will appear here.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="page container">
+      <h2>Contact</h2>
+      <div class="card grid-2">
+        <div>
+          <h3>Support</h3>
+          <p>Email: <a href="mailto:support@dialink.com">support@dialink.com</a></p>
+          <p>Phone: +1 (555) 123-4567</p>
+          <p>Address: 123 Health Ave, City</p>
+        </div>
+        <div>
+          <h3>Send a Message</h3>
+          <form id="contactForm" onsubmit="submitContact(event)">
+            <label>Name<input type="text" id="cname" required></label>
+            <label>Email<input type="email" id="cemail" required></label>
+            <label>Message<textarea id="cmsg" required></textarea></label>
+            <button class="btn primary" type="submit">Send Message</button>
+          </form>
+          <div id="contactResult" class="muted"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Login (mock) -->
+    <section id="login" class="page container">
+      <h2>Login</h2>
+      <div class="card small-card">
+        <form id="loginForm" onsubmit="loginMock(event)">
+          <label>Email<input type="email" id="loginEmail" required></label>
+          <label>Password<input type="password" id="loginPass" required></label>
+          <div class="form-row">
+            <label><input type="radio" name="role" value="patient" checked> Patient</label>
+            <label><input type="radio" name="role" value="doctor"> Doctor</label>
+          </div>
+          <button class="btn primary" type="submit">Login</button>
+        </form>
+        <div id="loginResult" class="muted"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© DiaLink — Smart Diabetes Care. Built for demo purposes.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
